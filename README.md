@@ -6,7 +6,7 @@ lists. Also adds parsing from string, but most interesting when used in
 a PositionRange::List.
 
 In lists standard set operations can be applied to them, like
-addition, substraction and intersection. In addition one can also get the
+addition, subtraction and intersection. In addition one can also get the
 combined size of all the ranges in the list. And cluster overlapping
 ranges, maintaining the attributes (more below).
 
@@ -19,12 +19,11 @@ First require it.
 
   $ irb
 
-  > require 'rubygems'
   > require 'positionrange'
 
 You can assign random attributes to PositionRanges.
 
-  > r = PositionRange.new(1,10, :cow => 'moo')
+  > r = PositionRange.new(1,10, cow: 'moo')
   => 1...10
   > r.cow
   => "moo"
@@ -47,24 +46,26 @@ Or line up overlaps.
 Clustering overlaps maintains attributes.
 
   > l = PositionRange::List.new([
-              PositionRange.new(0,10, :cow => 'moo'),
-              PositionRange.new(5,15, :goat => 7)
+              PositionRange.new(0,10, cow: 'moo'),
+              PositionRange.new(5,15, goat: 7)
             ])
   => [0...10, 5...15]
 
   > output = [
         PositionRange::List.new([
-            PositionRange.new(0,5, :cow => 'moo')]),
+            PositionRange.new(0,5, cow: 'moo')]),
         PositionRange::List.new([
-            PositionRange.new(5,10, :cow => 'moo'),
-            PositionRange.new(5,10, :goat => 7)]),
+            PositionRange.new(5,10, cow: 'moo'),
+            PositionRange.new(5,10, goat: 7)]),
         PositionRange::List.new([
-            PositionRange.new(10,15, :goat => 7)])
+            PositionRange.new(10,15, goat: 7)])
       ]
   => [[0...5], [5...10, 5...10], [10...15]]
  
   > l.cluster_overlaps == output
   => true
+
+PositionRange requires Ruby 3.4 or newer.
 
 ## Installation
 
@@ -95,3 +96,5 @@ the corresponding unit test(s).
 3. Commit your changes (`git commit -am 'Added some feature'`)
 4. Push to the branch (`git push origin my-new-feature`)
 5. Create new Pull Request
+
+Run the tests and the linter with `bundle exec rake`.

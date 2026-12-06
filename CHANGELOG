@@ -1,3 +1,19 @@
+*0.8.0* (6 December 2026)
+
+* Modernized for Ruby 3.4 and up (tested on Ruby 4.0)
+* Attributes and options are now keyword arguments
+* PositionRange::List methods that return a new collection (sort, select,
+  reverse, +, etc.) now return a PositionRange::List rather than an Array
+* PositionRange::List#to_s no longer sorts the list itself as a side effect
+* PositionRange#=== is now a strict, symmetrical overlap check: ranges that
+  merely touch don't overlap anymore (also available as overlap?)
+* Invalid strings and arguments now raise ArgumentError
+* Attribute names that clash with existing methods are refused
+* Added subtract, subtract! and equal_attributes? as aliases
+* Comparing with non-ranges returns nil rather than raising
+* Tests moved to Minitest and extended with edge cases
+
+
 *0.7.1* (24 June 2012)
 
 * Fixed bug with sort returning an Array rather than the original List in
