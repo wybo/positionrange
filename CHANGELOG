@@ -1,3 +1,10 @@
+*0.8.1* (6 December 2026)
+
+* PositionRange::List#to_s keeps the order of the ranges again, like it did up
+  to 0.6.6. Sorting them (since 0.7.1) made from_s(list.to_s) lose the order
+  that apply_to_string depends on
+
+
 *0.8.0* (6 December 2026)
 
 * Modernized for Ruby 3.4 and up (tested on Ruby 4.0)

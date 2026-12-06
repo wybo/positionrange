@@ -594,12 +594,12 @@ class PositionRangeListTest < Minitest::Test
     end
   end
 
-  def test_to_s_sorts_without_changing_the_list
+  def test_to_s_keeps_the_order_of_the_ranges
     list = PositionRange::List.from_s("5,6:1,3")
 
-    assert_equal "1,3:5,6", list.to_s
-    assert_equal [PositionRange.new(5, 6), PositionRange.new(1, 3)], list.to_a
-    assert_equal list.to_s, PositionRange::List.from_s(list.to_s).to_s
+    assert_equal "5,6:1,3", list.to_s
+    assert_equal list, PositionRange::List.from_s(list.to_s)
+    assert_equal "623", PositionRange::List.from_s(list.to_s).apply_to_string("1234567")
   end
 
   def test_array_methods_return_lists
@@ -776,7 +776,7 @@ class PositionRangeListTest < Minitest::Test
                    PositionRange::List.from_s("10,12:19,20"),
                    PositionRange::List.from_s("12,19")
                  ).to_a
-    assert_equal PositionRange::List.from_s("16,20:39,49").to_s, list.to_s
+    assert_equal "39,49:16,20", list.to_s
     assert_equal 2, list.size
 
     # at the beginning, and in the middle of a range

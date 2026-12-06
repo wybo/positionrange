@@ -452,8 +452,9 @@ class PositionRange
 
     ### Parsing methods
 
-    # Turns a PositionRange::List into a string, sorted by position
-    def to_s = sort.join(":")
+    # Turns a PositionRange::List into a string, keeping the order of the
+    # ranges (as that order has meaning, see apply_to_string)
+    def to_s = join(":")
 
     private
 
