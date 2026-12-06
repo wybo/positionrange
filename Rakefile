@@ -1,6 +1,11 @@
-#!/usr/bin/env rake
-require "bundler/gem_tasks"
+# frozen_string_literal: true
 
-task :default => :test
-require 'rake/testtask'
-Rake::TestTask.new
+require "bundler/gem_tasks"
+require "minitest/test_task"
+require "rubocop/rake_task"
+
+Minitest::TestTask.create
+
+RuboCop::RakeTask.new
+
+task default: %i[test rubocop]
